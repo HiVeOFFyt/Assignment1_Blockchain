@@ -21,7 +21,7 @@
       "nonce": 264,
       "records": [
         "reward (generated) -> Miner2: 50",
-        "Alice -> BAb: 30",
+        "Alice -> Bob: 30",
         "Bob -> Carol: 10"
       ],
       "hash": "0067e318f17d99ed26fb8f92af6818a821fe38f9b1bb2b60544551e9e2102fd8"
