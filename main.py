@@ -1,3 +1,4 @@
+# This file contains machine-generated lines (Gemini), marked: auto
 from blockchain import (
     CHAIN_FILE,
     load_chain_suggested,

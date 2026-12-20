@@ -1,3 +1,4 @@
+# This file contains machine-generated lines (Gemini), marked: suggested, generated, neural
 import json
 import os
 import time

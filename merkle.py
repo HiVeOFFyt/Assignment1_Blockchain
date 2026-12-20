@@ -1,3 +1,4 @@
+# This file contains machine-generated lines (Gemini), marked: synthetic
 from hash import sha256  # imports sha256 from hash.py
 
 

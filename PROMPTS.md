@@ -17,3 +17,14 @@ Task 6
 git add main.py
 git -c user.name="Gemini" -c user.email="ai@example.invalid" commit -m "automatic interface"
 git push
+
+## Claude Code, 2026-12-20
+
+The assignment PDF was attached to this request.
+
+> Прогнать автотесты из твоей папки tests/ (test_hash.py, test_merkle.py, test_blockchain.py), чтобы убедиться, что всё зелёное (особенно test_merkle.py — проверь, не импортирует ли он старое имя verify_proof вместо verify_proof_synthetic).
+> Дописать README.md (как запускать, какой хеш использовал, какие файлы содержат ИИ-код, пометка что проект учебный) и PROMPTS.md (докинуть последние промпты).
+> Убедиться, что ветка называется assignment-1 (если нет — переименуй или создай и запушь).
+> нужно сделать. и еще убедись все ли подходит под критерии
+
+Received: tests for the Merkle tree and the blockchain, README.md, this entry, .gitignore, first-line comments in the files with AI code, the branch `assignment-1`, and a check against the requirements.
