@@ -26,3 +26,29 @@ def verify_proof(record, proof, root):
             current = sha256(current + sibling)
 
     return current == root #After reaching the very top, it compares the resulting hash with the actual root root. If they match, it returns True.
+
+def get_proof_synthetic(records, index):  # synthetic
+    if not records or index < 0 or index >= len(records):  # synthetic
+        return []  # synthetic
+
+    level = [sha256(r) for r in records]  # synthetic
+    proof = []  # synthetic
+    idx = index  # synthetic
+
+    while len(level) > 1:  # synthetic
+        if len(level) % 2 == 1:  # synthetic
+            level.append(level[-1])  # synthetic
+
+        if idx % 2 == 0:  # synthetic
+            proof.append((level[idx + 1], "right"))  # synthetic
+        else:  # synthetic
+            proof.append((level[idx - 1], "left"))  # synthetic
+
+        next_level = []  # synthetic
+        for i in range(0, len(level), 2):  # synthetic
+            next_level.append(sha256(level[i] + level[i + 1]))  # synthetic
+
+        level = next_level  # synthetic
+        idx = idx // 2  # synthetic
+
+    return proof  # synthetic
