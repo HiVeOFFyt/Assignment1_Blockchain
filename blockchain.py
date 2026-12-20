@@ -105,3 +105,11 @@ def verify_chain():
             return False, msg
 
     return True, "Blockchain is valid"
+def check_block_neural(block, i):  # neural
+    if merkle_root(block["records"]) != block["merkle_root"]:  # neural
+        return False, f"Block {i}: wrong Merkle root (neural)"  # neural
+    if calc_hash(block) != block["hash"]:  # neural
+        return False, f"Block {i}: wrong block hash (neural)"  # neural
+    if i > 0 and not block["hash"].startswith("00"):  # neural
+        return False, f"Block {i}: hash does not start with 00 (neural)"  # neural
+    return True, "OK (neural)"  # neural
