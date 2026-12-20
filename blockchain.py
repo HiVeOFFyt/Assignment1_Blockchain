@@ -78,3 +78,13 @@ def mine_block(miner_name):
     chain["pending"] = []
     save_chain_suggested(chain)
     return block
+def gen_make_block(prev, miner_name, root, nonce, records):  # generated
+    return {  # generated
+        "index": prev["index"] + 1,  # generated
+        "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),  # generated
+        "prev_hash": prev["hash"],  # generated
+        "merkle_root": root,  # generated
+        "miner": miner_name,  # generated
+        "nonce": nonce,  # generated
+        "records": records,  # generated
+    }  # generated
