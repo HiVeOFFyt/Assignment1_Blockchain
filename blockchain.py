@@ -88,3 +88,20 @@ def gen_make_block(prev, miner_name, root, nonce, records):  # generated
         "nonce": nonce,  # generated
         "records": records,  # generated
     }  # generated
+#Task 5
+def verify_chain():
+    chain = load_chain_suggested()
+    blocks = chain["blocks"]
+
+    for i in range(len(blocks)):
+        block = blocks[i]
+        if block["index"] != i:
+            return False, f"Block {i}: wrong block number"
+        if i > 0 and block["prev_hash"] != blocks[i - 1]["hash"]:
+            return False, f"Block {i}: wrong previous hash"
+
+        ok, msg = check_block_neural(block, i)
+        if not ok:
+            return False, msg
+
+    return True, "Blockchain is valid"
