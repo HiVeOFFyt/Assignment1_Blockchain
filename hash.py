@@ -43,20 +43,20 @@ def sha256(text):
     while len(data)%64 != 56: # fills array with zeros till length of data is 56 bytes. 64 bytes is the block size for SHA-256, and 56 bytes is the length of the message before adding the length of the message in bits.
      data.append(0x00) # adding bytes of zeros to the end until the length of the data is 56 bytes. 
     data+=lenOfbit.to_bytes(8, byteorder='big') # adds length of word in bites. Islam = 40 bits but 0x28 in hex. 00 00 00 00 00 00 28 in bytes. to_bytes(8, byteorder='big') - converts the integer to bytes using big-endian byte order.
-    for i in range(0, len(data), 64):
-        block = data[i : i + 64]
+    for i in range(0, len(data), 64): # cycle goes by all data with step 64 byte. F.E Islam will be only one iteration. 
+        block = data[i : i + 64] #cuts current slice exactly in 64 bytes 
         W = [0] * 64
 
-        for t in range(16):
+        for t in range(16): # cycle fo first 16  words
             W[t] = int.from_bytes(block[t * 4 : t * 4 + 4], byteorder='big')
 
-        for t in range(16, 64):
+        for t in range(16, 64): #cycle for remaining 48 words
             W[t] = (sigma1(W[t - 2]) + W[t - 7] + sigma0(W[t - 15]) + W[t - 16]) & MASK
 
         a, b, c, d, e, f, g, h = H
 
-        for t in range(64):
-            T1 = (h + big_sigma1(e) + ch(e, f, g) + K[t] + W[t]) & MASK
+        for t in range(64): # main cycle of mixing, executes 64 times for current block
+            T1 = (h + big_sigma1(e) + ch(e, f, g) + K[t] + W[t]) & MASK 
             T2 = (big_sigma0(a) + maj(a, b, c)) & MASK
 
             h = g
@@ -68,7 +68,7 @@ def sha256(text):
             b = a
             a = (T1 + T2) & MASK
 
-        H[0] = (H[0] + a) & MASK
+        H[0] = (H[0] + a) & MASK # after all 64 rounds adds final ones
         H[1] = (H[1] + b) & MASK
         H[2] = (H[2] + c) & MASK
         H[3] = (H[3] + d) & MASK
@@ -77,7 +77,7 @@ def sha256(text):
         H[6] = (H[6] + g) & MASK
         H[7] = (H[7] + h) & MASK
 
-    return "".join(f"{x:08x}" for x in H)
+    return "".join(f"{x:08x}" for x in H) # merges 8 pieces by 8 symbols in one line in length 64 hex symbols
 
 if __name__ == "__main__":
  word = input("Enter a word to hash: ")
