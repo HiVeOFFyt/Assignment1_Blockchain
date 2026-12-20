@@ -41,3 +41,18 @@ def add_record(text):
     chain["pending"].append(text)
     save_chain_suggested(chain)
 
+def save_chain_suggested(data, filename=CHAIN_FILE):  # suggested
+    with open(filename, "w", encoding="utf-8") as f:  # suggested
+        json.dump(data, f, indent=2, ensure_ascii=False)  # suggested
+
+
+def load_chain_suggested(filename=CHAIN_FILE):  # suggested
+    if not os.path.exists(filename):  # suggested
+        data = {  # suggested
+            "blocks": [make_genesis()],  # suggested
+            "pending": [],  # suggested
+        }  # suggested
+        save_chain_suggested(data, filename)  # suggested
+        return data  # suggested
+    with open(filename, "r", encoding="utf-8") as f:  # suggested
+        return json.load(f)  # suggested
