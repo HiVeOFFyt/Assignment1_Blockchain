@@ -1,0 +1,31 @@
+{
+  "blocks": [
+    {
+      "index": 0,
+      "timestamp": "2026-12-20 18:12:50",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "merkle_root": "876fb923a443ba6afe5fb32dd79961e85be2b582cf74c233842b630ae16fe4d9",
+      "miner": "system",
+      "nonce": 0,
+      "records": [
+        "First block"
+      ],
+      "hash": "e9ea73f407895a34df0bf827b24bcca5e968eb8e6e483f6a2cd75c9683d67f1f"
+    },
+    {
+      "index": 1,
+      "timestamp": "2026-12-20 18:28:55",
+      "prev_hash": "e9ea73f407895a34df0bf827b24bcca5e968eb8e6e483f6a2cd75c9683d67f1f",
+      "merkle_root": "5dfaf30b970dcf5863ba699ee4838b933bc144dcc2f0a12b49ef6085b75068d4",
+      "miner": "Miner2",
+      "nonce": 264,
+      "records": [
+        "reward (generated) -> Miner2: 50",
+        "Alice -> BAb: 30",
+        "Bob -> Carol: 10"
+      ],
+      "hash": "0067e318f17d99ed26fb8f92af6818a821fe38f9b1bb2b60544551e9e2102fd8"
+    }
+  ],
+  "pending": []
+}
