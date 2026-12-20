@@ -1,31 +1,35 @@
-from hash import sha256 # imports sha256 from hash.py
-def merkle_root(records): 
-    if not records:
-         return sha256("")
-    level = [sha256(r) for r in records] #creates lower level of tree. Goes through every record r in records and changes to hash sha256(r)
-    
-    while len(level) > 1: #cycle continues while on the current level remains only one hash  
-        if len(level) % 2 == 1:  
-            level.append(level[-1]) # if odd duplicates last element and adds it to the end of the list 
+from hash import sha256  # imports sha256 from hash.py
 
-        next_level = []  
-        for i in range(0, len(level), 2):  
-            combined = level[i] + level[i + 1]  #merges the left hash level[i] and the right hash level[i + 1] as ordinary strings, hashes them using sha256, and adds the result to next_level.
-            next_level.append(sha256(combined)) 
+
+def merkle_root(records):
+    if not records:
+        return sha256("")
+    level = [sha256(r) for r in records]  # creates lower level of tree
+
+    while len(level) > 1:  # repeats until one hash remains
+        if len(level) % 2 == 1:
+            level.append(level[-1])  # duplicates last element if odd
+
+        next_level = []
+        for i in range(0, len(level), 2):
+            combined = level[i] + level[i + 1]
+            next_level.append(sha256(combined))
         level = next_level
 
-    return level[0] #When there is only one element left in the list, it returns it. This is the Merkle root.
+    return level[0]
 
-def verify_proof(record, proof, root):
-    current = sha256(record) # It calculates the hash of the entry itself (this is our starting point at the bottom of the tree).
 
-    for sibling, direction in proof:
-        if direction == "left":
-            current = sha256(sibling + current)
-        else:
-            current = sha256(current + sibling)
+def verify_proof_synthetic(record, proof, root):  # synthetic
+    current = sha256(record)  # synthetic
 
-    return current == root #After reaching the very top, it compares the resulting hash with the actual root root. If they match, it returns True.
+    for sibling, direction in proof:  # synthetic
+        if direction == "left":  # synthetic
+            current = sha256(sibling + current)  # synthetic
+        else:  # synthetic
+            current = sha256(current + sibling)  # synthetic
+
+    return current == root  # synthetic
+
 
 def get_proof_synthetic(records, index):  # synthetic
     if not records or index < 0 or index >= len(records):  # synthetic
