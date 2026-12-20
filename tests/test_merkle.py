@@ -1,12 +1,12 @@
-# This file contains machine-generated lines (Claude Code), marked [AI]
-import unittest  # [AI]
-from merkle import merkle_root, get_proof_synthetic, verify_proof_synthetic  # [AI]
+# This file contains machine-generated lines (Gemini), marked [AI]
+import unittest
+from merkle import merkle_root, get_proof_synthetic, verify_proof_synthetic
 
 
-class TestMerkle_generated(unittest.TestCase):  # [AI]
-    def test_known_roots_artificial(self):  # [AI]
-        self.assertEqual(merkle_root(["a", "b"]), "62af5c3cb8da3e4f25061e829ebeea5c7513c54949115b1acc225930a90154da")  # [AI]
-        self.assertEqual(merkle_root(["a", "b", "c"]), "0bdf27bf7ec894ca7cadfe491ec1a3ece840f117989e8c5e9bd7086467bf6c38")  # [AI]
+class TestMerkle(unittest.TestCase):
+    def test_known_roots(self):
+        self.assertEqual(merkle_root(["a", "b"]), "62af5c3cb8da3e4f25061e829ebeea5c7513c54949115b1acc225930a90154da")
+        self.assertEqual(merkle_root(["a", "b", "c"]), "0bdf27bf7ec894ca7cadfe491ec1a3ece840f117989e8c5e9bd7086467bf6c38")
 
     def test_proofs_artificial(self):  # [AI]
         for size_artificial in range(1, 8):  # [AI]
@@ -18,5 +18,5 @@ class TestMerkle_generated(unittest.TestCase):  # [AI]
                 self.assertFalse(verify_proof_synthetic("fake", proof_artificial, root_artificial))  # [AI]
 
 
-if __name__ == "__main__":  # [AI]
-    unittest.main()  # [AI]
+if __name__ == "__main__":
+    unittest.main()
